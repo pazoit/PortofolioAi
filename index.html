@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bitsinda Patrick | Community Software Development Hub</title>
+  <meta name="description" content="Portfolio website for Bitsinda Patrick – IT graduate building a Community Software Development Hub to solve local problems with software." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111735;
+      --muted:#7f8ab4;
+      --text:#e8ecff;
+      --accent:#4ade80; /* emerald */
+      --accent-2:#60a5fa; /* blue */
+      --danger:#ef4444;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(1200px 800px at 15% 10%, rgba(96,165,250,.08), transparent 60%),
+                    radial-gradient(800px 600px at 85% 20%, rgba(74,222,128,.08), transparent 60%),
+                    radial-gradient(1200px 800px at 50% 90%, rgba(96,165,250,.08), transparent 60%),
+                    var(--bg);
+         color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Layout */
+    .container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(10px);background:linear-gradient(180deg,rgba(11,16,32,.9),rgba(11,16,32,.5) 70%,transparent);z-index:50;border-bottom:1px solid rgba(255,255,255,.06)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand .logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+    .brand span{letter-spacing:.3px}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:999px;border:1px solid transparent}
+    .nav-links a:hover{border-color:rgba(255,255,255,.12);text-decoration:none}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{padding:72px 0 32px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .tag{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px dashed rgba(255,255,255,.18);border-radius:999px;color:var(--muted);font-size:14px}
+    .tag .dot{width:8px;height:8px;border-radius:999px;background:var(--accent)}
+    h1{font-size:44px;line-height:1.15;margin:16px 0 10px}
+    .lead{color:#c9d3ff;max-width:52ch}
+    .btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#22c55e);color:#073018;border-color:transparent;box-shadow:0 8px 24px rgba(34,197,94,.35)}
+    .btn .icon{width:18px;height:18px}
+    .art{border-radius:var(--radius);background:linear-gradient(145deg,rgba(96,165,250,.12),rgba(74,222,128,.12));padding:20px;box-shadow:var(--shadow)}
+    .art svg{width:100%;height:auto;display:block}
+
+    /* Sections */
+    section{padding:56px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-size:28px;margin:0 0 8px}
+    .subtitle{color:var(--muted);margin-bottom:20px}
+
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    @media(min-width:760px){
+      .card.span-4{grid-column:span 4}
+      .card.span-6{grid-column:span 6}
+    }
+
+    .kv{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+    .kv .badge{width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,rgba(96,165,250,.15),rgba(74,222,128,.15));display:grid;place-items:center}
+
+    /* Profiles */
+    .profiles{display:flex;flex-wrap:wrap;gap:10px}
+    .profile{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.02)}
+
+    /* Video */
+    .video-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+    .video-wrap::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 20% 0%,rgba(96,165,250,.08),transparent),radial-gradient(400px 200px at 80% 100%,rgba(74,222,128,.08),transparent);pointer-events:none}
+    video{width:100%;display:block}
+
+    /* Journal */
+    .journal{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .journal .editor,.journal .posts{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    .journal textarea{width:100%;min-height:140px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--text);padding:12px;resize:vertical}
+    .post{border-bottom:1px dashed rgba(255,255,255,.12);padding:12px 0}
+    .post:last-child{border-bottom:none}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea,button{font-family:inherit}
+    input,textarea{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--text)}
+    button{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,var(--accent-2),#3b82f6);color:white;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .captcha{display:flex;align-items:center;gap:10px}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{padding:30px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06);text-align:center}
+
+    /* Mobile */
+    @media(max-width:860px){
+      .hero-grid{grid-template-columns:1fr}
+      .journal{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+      .nav-open .nav-links{display:flex;position:absolute;left:20px;right:20px;top:60px;background:var(--card);padding:12px;border-radius:12px;flex-direction:column;box-shadow:var(--shadow)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">🚀</div>
+          <span>Bitsinda Patrick • Community Dev Hub</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About/CV</a>
+          <a href="#projects">Projects</a>
+          <a href="#video">Intro Video</a>
+          <a href="#profiles">Profiles</a>
+          <a href="#journal">Reflection Journal</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag"><span class="dot"></span> Kigali, Rwanda • IT Graduate</span>
+        <h1>Building a <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Community Software Development Hub</span> to solve local problems.</h1>
+        <p class="lead">I design and build practical software that creates real impact. My flagship project is <strong>Kigali Market Watch</strong> — tracking real-time price changes to help communities make informed decisions.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l18 0"/><path d="M11 18l-6 -6l6 -6"/></svg>
+            Explore Projects
+          </a>
+          <a class="btn" href="#contact">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contact Me
+          </a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <!-- Decorative SVG -->
+        <svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#60a5fa" stop-opacity=".7"/>
+              <stop offset="100%" stop-color="#4ade80" stop-opacity=".7"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="600" height="420" rx="20" fill="url(#g1)" opacity=".12"/>
+          <g transform="translate(60,60)">
+            <circle cx="120" cy="120" r="100" fill="none" stroke="#60a5fa" stroke-opacity=".6" stroke-width="2"/>
+            <circle cx="240" cy="180" r="80" fill="none" stroke="#4ade80" stroke-opacity=".6" stroke-width="2"/>
+            <circle cx="360" cy="120" r="60" fill="none" stroke="#a78bfa" stroke-opacity=".6" stroke-width="2"/>
+            <path d="M20 260 C 120 180, 280 240, 420 200" fill="none" stroke="white" stroke-opacity=".4" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <section id="about">
+    <div class="container">
+      <h2>About Me & Documents</h2>
+      <p class="subtitle">Bitsinda Patrick – Information Technology graduate focused on community-driven software projects.</p>
+
+      <div class="cards">
+        <article class="card span-6 kv">
+          <div class="badge">🧑‍💻</div>
+          <div>
+            <h3>CV (Resume)</h3>
+            <p class="muted">Keep this PDF updated. Replace the placeholder file below with your latest CV.</p>
+            <a class="btn" href="assets/Master_CV.pdf" download>Download CV</a>
+          </div>
+        </article>
+        <article class="card span-6 kv">
+          <div class="badge">✉️</div>
+          <div>
+            <h3>Cover Letter</h3>
+            <p class="muted">Tailored for roles building impactful solutions in Rwanda. Replace the sample with your own letter.</p>
+            <a class="btn" href="assets/Cover_Letter_Bitsinda_Patrick.pdf" download>Download Cover Letter</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+      <p class="subtitle">Community Software Development Hub — flagship & supporting projects.</p>
+
+      <div class="cards">
+        <article class="card span-6">
+          <h3>Kigali Market Watch</h3>
+          <p>Real-time price monitoring for Kigali markets: collect, analyze, and visualize price changes to support households, vendors, and policy discussions.</p>
+          <ul class="muted">
+            <li>Stack: HTML + JS + Python (ETL), SQLite/PostgreSQL, simple APIs</li>
+            <li>Features: Scraping/inputs, trend charts, exportable reports</li>
+            <li>Impact: Better budgeting and market transparency</li>
+          </ul>
+          <div class="btns">
+            <a class="btn" href="#" aria-label="Live demo coming soon">Live Demo</a>
+            <a class="btn" href="#" aria-label="GitHub repository link">GitHub</a>
+          </div>
+        </article>
+        <article class="card span-6">
+          <h3>Community Requests Board</h3>
+          <p>Lightweight web app where locals propose problems; developers collaborate on solutions. Prioritize issues, track progress, and measure impact.</p>
+          <ul class="muted">
+            <li>Stack: HTML/CSS/JS, Firebase or Supabase</li>
+            <li>Features: Upvotes, tags (health, transport, education), status</li>
+            <li>Impact: Align dev effort with real needs</li>
+          </ul>
+          <div class="btns">
+            <a class="btn" href="#" aria-label="Design mockups">Designs</a>
+            <a class="btn" href="#" aria-label="GitHub repository link">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card span-12">
+          <h3>Hub Roadmap</h3>
+          <p class="muted">Phase 1: gather ideas • Phase 2: prototype • Phase 3: deploy • Phase 4: evaluate impact</p>
+          <progress max="100" value="35" style="width:100%"></progress>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <h2>Intro Video</h2>
+      <p class="subtitle">A short introduction (60–120s) about who I am and why I build for community impact.</p>
+      <div class="video-wrap">
+        <!-- Replace src with your hosted video link or local file path -->
+        <video controls poster="assets/video_poster.jpg">
+          <source src="assets/intro_video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="profiles">
+    <div class="container">
+      <h2>Online Profiles</h2>
+      <p class="subtitle">Find my code, designs, datasets, and models across platforms.</p>
+      <div class="profiles" aria-label="Profile links">
+        <a class="profile" href="https://github.com/" target="_blank" rel="noopener">🔗 GitHub</a>
+        <a class="profile" href="https://www.behance.net/" target="_blank" rel="noopener">🔗 Behance</a>
+        <a class="profile" href="https://www.kaggle.com/" target="_blank" rel="noopener">🔗 Kaggle</a>
+        <a class="profile" href="https://zindi.africa/" target="_blank" rel="noopener">🔗 Zindi</a>
+        <a class="profile" href="https://huggingface.co/" target="_blank" rel="noopener">🔗 HuggingFace</a>
+        <a class="profile" href="https://www.linkedin.com/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal">
+    <div class="container">
+      <h2>Reflection Journal</h2>
+      <p class="subtitle">Log ideas, lessons, and progress. Saved privately in your browser (localStorage).</p>
+
+      <div class="journal">
+        <div class="editor">
+          <label for="journalTitle">Title</label>
+          <input id="journalTitle" type="text" placeholder="e.g., Idea: SMS price alerts for vendors" />
+          <label for="journalBody">Entry</label>
+          <textarea id="journalBody" placeholder="Write your thoughts..."></textarea>
+          <button id="saveEntry">Save Entry</button>
+          <p class="muted" style="margin-top:8px">TIP: Your entries stay on this device. Export coming soon.</p>
+        </div>
+        <div class="posts">
+          <div class="post"><em class="muted">No entries yet. Start by writing something on the left.</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="subtitle">Reach out for collaborations, internships, or community projects.</p>
+
+      <form id="contactForm" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Hello Patrick, I would like to..." required></textarea>
+
+        <!-- Honeypot field (bots fill this) -->
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+
+        <!-- Simple CAPTCHA -->
+        <div class="captcha">
+          <span id="captchaQ" aria-live="polite"></span>
+          <input id="captchaA" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Answer" required style="max-width:120px">
+          <button type="button" id="refreshCaptcha" aria-label="Refresh captcha">↻</button>
+        </div>
+
+        <button type="submit">Send Message</button>
+        <p id="formMsg" class="muted" role="status" aria-live="polite"></p>
+        <p class="muted">Note: For production email handling, connect this form to a service like Formspree, EmailJS, or your own API.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Bitsinda Patrick • Built with HTML, CSS & JavaScript • Kigali</div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const body = document.body;
+    menuBtn.addEventListener('click', () => body.classList.toggle('nav-open'));
+
+    // Captcha logic (simple math captcha)
+    let a=0,b=0;
+    const q = document.getElementById('captchaQ');
+    const aInput = document.getElementById('captchaA');
+    function makeCaptcha(){
+      a = Math.floor(1+Math.random()*9);
+      b = Math.floor(1+Math.random()*9);
+      q.textContent = `Prove you are human: ${a} + ${b} = ?`;
+      aInput.value = '';
+    }
+    document.getElementById('refreshCaptcha').addEventListener('click', makeCaptcha);
+    makeCaptcha();
+
+    // Contact form validation (front-end only)
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      formMsg.textContent = '';
+
+      // Honeypot check
+      if(document.getElementById('website').value){
+        formMsg.textContent = 'Bot detected. Submission blocked.';
+        formMsg.style.color = 'var(--danger)';
+        return;
+      }
+      // Captcha check
+      const ans = parseInt(aInput.value,10);
+      if(Number.isNaN(ans) || ans !== (a+b)){
+        formMsg.textContent = 'Incorrect captcha. Please try again.';
+        formMsg.style.color = 'var(--danger)';
+        makeCaptcha();
+        return;
+      }
+      // Basic field checks
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.textContent = 'Please fill in all required fields.';
+        formMsg.style.color = 'var(--danger)';
+        return;
+      }
+
+      // Simulate success (replace with your API or Formspree endpoint)
+      form.reset();
+      makeCaptcha();
+      formMsg.textContent = 'Thanks! Your message has been recorded.';
+      formMsg.style.color = 'var(--accent)';
+    });
+
+    // Journal (localStorage)
+    const postsEl = document.querySelector('.posts');
+    const saveBtn = document.getElementById('saveEntry');
+    const titleEl = document.getElementById('journalTitle');
+    const bodyEl = document.getElementById('journalBody');
+
+    function getEntries(){
+      try{ return JSON.parse(localStorage.getItem('journalEntries')||'[]'); }catch{ return [] }
+    }
+    function setEntries(list){ localStorage.setItem('journalEntries', JSON.stringify(list)); }
+    function renderEntries(){
+      const list = getEntries();
+      postsEl.innerHTML = '';
+      if(!list.length){
+        postsEl.innerHTML = '<div class="post"><em class="muted">No entries yet. Start by writing something on the left.</em></div>';
+        return;
+      }
+      list.sort((a,b)=>b.time-a.time);
+      for(const item of list){
+        const div = document.createElement('div');
+        div.className = 'post';
+        const d = new Date(item.time);
+        const date = d.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+        div.innerHTML = `<strong>${item.title || 'Untitled'}</strong><br><span class="muted">${date}</span><p>${item.body.replace(/</g,'&lt;')}</p>`;
+        const del = document.createElement('button');
+        del.textContent = 'Delete';
+        del.style.marginTop = '6px';
+        del.addEventListener('click',()=>{
+          const filtered = getEntries().filter(e=>e.time!==item.time);
+          setEntries(filtered);renderEntries();
+        });
+        div.appendChild(del);
+        postsEl.appendChild(div);
+      }
+    }
+    saveBtn.addEventListener('click',()=>{
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if(!body){ alert('Write something first 🙂'); return }
+      const list = getEntries();
+      list.push({title, body, time: Date.now()});
+      setEntries(list);
+      titleEl.value=''; bodyEl.value='';
+      renderEntries();
+    });
+    renderEntries();
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
